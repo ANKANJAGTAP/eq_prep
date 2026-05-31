@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eQ Technologic — 6-Day Interview Plan (DSA-First)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spline+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1714; --ink-soft:#4a443d; --paper:#f6f1e7; --card:#fffdf8;
+    --line:#e0d6c4; --line-strong:#c9bca3; --accent:#b4451f; --accent-2:#1d6b5a;
+    --gold:#9a7a1e; --shadow:rgba(40,30,18,0.08); --done:#1d6b5a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Spline Sans',sans-serif;background:var(--paper);color:var(--ink);
+    line-height:1.55;padding:44px 22px 90px;
+    background-image:radial-gradient(circle at 12% 6%, rgba(180,69,31,0.05), transparent 38%),
+                     radial-gradient(circle at 88% 92%, rgba(29,107,90,0.05), transparent 40%);
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+
+  /* HEADER */
+  header{border-bottom:3px solid var(--ink);padding-bottom:24px;margin-bottom:14px;}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px;}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(32px,5.6vw,54px);line-height:1.02;letter-spacing:-0.02em;margin-bottom:10px;}
+  h1 em{font-style:italic;color:var(--accent);}
+  .sub{font-size:15px;color:var(--ink-soft);max-width:640px;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:0.04em;}
+  .meta b{color:var(--ink);font-weight:600;}
+
+  /* PROGRESS BAR (sticky) */
+  .progress-wrap{position:sticky;top:0;z-index:50;background:rgba(246,241,231,0.92);backdrop-filter:blur(8px);padding:14px 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line);}
+  .progress-row{display:flex;align-items:center;gap:14px;}
+  .bar{flex:1;height:9px;background:var(--line);border-radius:20px;overflow:hidden;}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent-2));border-radius:20px;transition:width .4s ease;}
+  .pct{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--ink);min-width:46px;text-align:right;}
+  .reset{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--line-strong);background:transparent;color:var(--ink-soft);padding:6px 11px;border-radius:7px;cursor:pointer;transition:.2s;}
+  .reset:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* SECTION TITLES */
+  .sec-title{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);font-weight:600;margin:44px 0 18px;display:flex;align-items:center;gap:14px;}
+  .sec-title::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block;}
+
+  /* INTEL PANELS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 1px 0 var(--shadow);}
+  .panel h3{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin-bottom:12px;}
+  .panel.green h3{color:var(--accent-2);} .panel.red h3{color:var(--accent);}
+  .panel ul{list-style:none;}
+  .panel li{font-size:13.5px;color:var(--ink-soft);padding:5px 0 5px 18px;position:relative;}
+  .panel li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--line-strong);}
+  .panel.green li::before{background:var(--accent-2);} .panel.red li::before{background:var(--accent);}
+  .panel li b{color:var(--ink);font-weight:600;}
+
+  .flow{display:flex;flex-direction:column;}
+  .flow .step{display:flex;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);}
+  .flow .step:last-child{border-bottom:none;}
+  .flow .num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#fff;background:var(--ink);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;margin-top:2px;}
+  .flow .step b{display:block;font-size:14px;color:var(--ink);}
+  .flow .step span{font-size:12.5px;color:var(--ink-soft);}
+  .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;background:rgba(180,69,31,0.1);color:var(--accent);padding:3px 8px;border-radius:4px;margin-top:8px;}
+
+  /* DAY CARDS */
+  .day{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);}
+  .day-head{display:flex;align-items:center;gap:16px;padding:20px 26px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(180,69,31,0.045),transparent);}
+  .day-no{font-family:'Fraunces',serif;font-size:42px;font-weight:600;line-height:0.8;color:var(--accent);}
+  .day-no small{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--ink-soft);font-weight:400;margin-bottom:3px;}
+  .day-title{flex:1;}
+  .day-title h2{font-family:'Fraunces',serif;font-size:22px;font-weight:600;letter-spacing:-0.01em;}
+  .day-title p{font-size:13px;color:var(--ink-soft);margin-top:3px;}
+  .day-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;padding:5px 11px;border-radius:20px;white-space:nowrap;}
+  .t-dsa{background:rgba(180,69,31,0.12);color:var(--accent);}
+  .t-mix{background:rgba(29,107,90,0.13);color:var(--accent-2);}
+  .t-core{background:rgba(154,122,30,0.16);color:var(--gold);}
+  .day-body{padding:6px 26px 22px;}
+
+  .block{padding:16px 0;border-bottom:1px dashed var(--line);}
+  .block:last-child{border-bottom:none;}
+  .block-h{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .block-h h4{font-family:'Fraunces',serif;font-size:17px;font-weight:600;}
+  .block-note{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;}
+
+  /* CHECKLIST */
+  .chk{list-style:none;}
+  .chk li{font-size:13.5px;color:var(--ink-soft);padding:5px 0 5px 0;position:relative;display:flex;gap:11px;align-items:flex-start;cursor:pointer;user-select:none;}
+  .chk li .box{flex-shrink:0;width:15px;height:15px;border:1.6px solid var(--line-strong);border-radius:4px;margin-top:3px;position:relative;transition:.18s;}
+  .chk li.checked .box{background:var(--done);border-color:var(--done);}
+  .chk li.checked .box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .chk li .txt{flex:1;}
+  .chk li.checked .txt{color:var(--line-strong);text-decoration:line-through;}
+  .chk li b{color:var(--ink);font-weight:600;}
+  .chk li.checked b{color:var(--line-strong);}
+  .chk li code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(26,23,20,0.06);padding:1px 5px;border-radius:4px;color:var(--ink);}
+  .probs{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-2);margin-top:8px;padding-left:0;line-height:1.7;}
+  .probs::before{content:"⌗ PRACTICE  ";font-weight:600;color:var(--accent);}
+  .leverage{margin-top:12px;font-size:12.5px;color:var(--accent-2);background:rgba(29,107,90,0.07);border-left:3px solid var(--accent-2);padding:9px 14px;border-radius:0 6px 6px 0;}
+  .leverage b{color:var(--accent-2);}
+
+  /* RULES */
+  .rules{background:var(--ink);color:#f3ead9;border-radius:14px;padding:30px 32px;margin-top:14px;}
+  .rules h3{font-family:'Fraunces',serif;font-size:22px;color:#fff;margin-bottom:16px;}
+  .rules ol{padding-left:20px;}
+  .rules li{font-size:13.5px;color:#d8cdb8;padding:5px 0;}
+  .rules li b{color:#fff;}
+  footer{text-align:center;margin-top:42px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:var(--ink-soft);text-transform:uppercase;}
+
+  @media (max-width:640px){
+    body{padding:24px 13px 60px;}
+    .grid2{grid-template-columns:1fr;}
+    .day-head{padding:16px 16px 14px;flex-wrap:wrap;}
+    .day-body{padding:4px 16px 16px;}
+    .day-tag{order:3;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Interview Battle Plan · DSA-First · Software Engineer</div>
+    <h1>Cracking <em>eQ Technologic</em><br>in Six Days</h1>
+    <p class="sub">A C++-first plan built for the <b>technical interview rounds</b> — DSA is the spine, OS/DBMS/CN compressed into one 3-hour revision (since you're fast there), plus OOP design, DP, graphs, projects and HR. No aptitude.</p>
+    <div class="meta">
+      <span><b>Candidate:</b> Ankan Jagtap</span>
+      <span><b>Stack:</b> C++ · TypeScript · MERN</span>
+      <span><b>Focus:</b> Interview rounds only</span>
+      <span><b>Location fit:</b> Pune R&amp;D centre</span>
+    </div>
+  </header>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-row">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="pct" id="pctText">0%</div>
+      <button class="reset" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <!-- BATTLEFIELD -->
+  <div class="sec-title">Know the Battlefield</div>
+  <div class="panel" style="margin-bottom:18px;">
+    <h3>The eQ interview rounds (what actually gets tested)</h3>
+    <div class="flow">
+      <div class="step"><div class="num">1</div><div><b>Technical Round 1 (~1 hr)</b><span>Project deep-dive → core DSA → live coding on an IDE (linked lists, implement a queue/tree) → DBMS concepts + live SQL → basic networking → a puzzle.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Technical Round 2 (~1 hr)</b><span>Harder problem-solving + <b>OOP-based system design</b> (a real candidate got "design IPL using OOP") + more linked-list / array problems + OS threads &amp; multitasking.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>Technical + HR (~45 min)</b><span>Motivation, "why eQ," teamwork, pressure. Sometimes a short take-home coding task.</span></div></div>
+    </div>
+    <span class="tag">PRIORITY: DSA &gt; OOP/LLD &gt; SQL &gt; OS/DBMS/CN theory &gt; HR</span>
+  </div>
+
+  <div class="grid2">
+    <div class="panel green">
+      <h3>Your unfair advantages</h3>
+      <ul>
+        <li><b>C++ + competitive base</b> — live coding is your strongest ground.</li>
+        <li><b>Network Simulator</b> — Dijkstra, routing, topology. Owns graphs <em>and</em> the CN questions.</li>
+        <li><b>Multithreading project</b> — <code>std::thread</code>, <code>mutex</code>, <code>lock_guard</code> for OS thread questions.</li>
+        <li><b>Full-stack + 12 REST APIs</b> — MVC + OOP design, Redis caching, SQL tuning.</li>
+      </ul>
+    </div>
+    <div class="panel red">
+      <h3>Where to spend the effort</h3>
+      <ul>
+        <li><b>DSA depth &amp; speed</b> — arrays → LL → trees → graphs → DP. The whole plan.</li>
+        <li><b>OOP / Low-Level Design</b> — designing systems in classes on demand.</li>
+        <li><b>Live SQL query writing</b> — they hand you tables and ask.</li>
+        <li><b>OS/DBMS/CN</b> — just <b>3 focused hours</b>; you revise these fast.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- THE PLAN -->
+  <div class="sec-title">The Six-Day Schedule</div>
+
+  <!-- DAY 1 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-no"><small>DAY</small>1</div>
+      <div class="day-title"><h2>Arrays, Strings, Two-Pointers, Sliding Window, Hashing</h2><p>The foundation. Most coding-round and Round-1 questions live here.</p></div>
+      <span class="day-tag t-dsa">DSA</span>
+    </div>
+    <div class="day-body">
+      <div class="block">
+        <div class="block-h"><h4>Array core patterns</h4></div>
+        <ul class="chk" data-day="1">
+          <li><span class="box"></span><span class="txt">Prefix sums, <b>Kadane's</b> max-subarray, max/min, running aggregates</span></li>
+          <li><span class="box"></span><span class="txt">Rotate array (reversal trick), <b>Dutch National Flag</b> (sort 0s/1s/2s)</span></li>
+          <li><span class="box"></span><span class="txt">Merge intervals, Moore's voting (majority element), maximum product subarray</span></li>
+          <li><span class="box"></span><span class="txt"><b>Nth-largest element</b> (also via heap on Day 4)</span></li>
+        </ul>
+        <div class="probs">Best Time to Buy/Sell Stock · Maximum Subarray · Sort Colors · Merge Intervals · Majority Element</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Two pointers &amp; sliding window</h4></div>
+        <ul class="chk" data-day="1">
+          <li><span class="box"></span><span class="txt">Pair-sum in sorted array, <b>3-Sum</b>, container with most water</span></li>
+          <li><span class="box"></span><span class="txt">Longest substring without repeating chars, longest subarray sum = K</span></li>
+          <li><span class="box"></span><span class="txt">Max sum subarray of size K, min-window substring <em>(stretch)</em></span></li>
+        </ul>
+        <div class="probs">Two Sum II · 3Sum · Longest Substring Without Repeating Characters · Trapping Rain Water (stretch)</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Hashing &amp; strings</h4></div>
+        <ul class="chk" data-day="1">
+          <li><span class="box"></span><span class="txt">Two-sum (hash), group anagrams, subarray sum equals K, longest consecutive sequence</span></li>
+          <li><span class="box"></span><span class="txt">Strings: reverse, palindrome, anagram check, char-frequency, string compression</span></li>
+          <li><span class="box"></span><span class="txt"><b>State time + space complexity for every problem</b> — build the habit today</span></li>
+        </ul>
+        <div class="probs">Group Anagrams · Subarray Sum Equals K · Longest Consecutive Sequence · Valid Anagram</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-no"><small>DAY</small>2</div>
+      <div class="day-title"><h2>Linked Lists, Stacks, Queues</h2><p>eQ's single most-favoured area — and they make you <b>implement these live on an IDE</b>.</p></div>
+      <span class="day-tag t-dsa">DSA</span>
+    </div>
+    <div class="day-body">
+      <div class="block">
+        <div class="block-h"><h4>Linked lists (highest yield)</h4></div>
+        <ul class="chk" data-day="2">
+          <li><span class="box"></span><span class="txt">Build singly LL from scratch: insert / delete / search / traverse</span></li>
+          <li><span class="box"></span><span class="txt"><b>Find the middle</b> (slow/fast), Nth node from end, reverse (iterative + recursive)</span></li>
+          <li><span class="box"></span><span class="txt"><b>Detect &amp; remove cycle</b> (Floyd), merge two sorted lists, palindrome check</span></li>
+          <li><span class="box"></span><span class="txt">Intersection of two lists, remove duplicates, add two numbers, reverse in groups of K <em>(stretch)</em></span></li>
+        </ul>
+        <div class="probs">Reverse Linked List · Middle of the Linked List · Linked List Cycle II · Merge Two Sorted Lists · Reorder List</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Stacks</h4></div>
+        <ul class="chk" data-day="2">
+          <li><span class="box"></span><span class="txt">Implement stack with array <em>and</em> with linked list</span></li>
+          <li><span class="box"></span><span class="txt">Valid parentheses, min-stack, next greater element, stock span, evaluate postfix</span></li>
+        </ul>
+        <div class="probs">Valid Parentheses · Min Stack · Next Greater Element · Evaluate Reverse Polish Notation</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Queues — practice live implementation</h4></div>
+        <ul class="chk" data-day="2">
+          <li><span class="box"></span><span class="txt"><b>Implement a queue from scratch</b> (array + circular + linked-list versions)</span></li>
+          <li><span class="box"></span><span class="txt">Queue using two stacks, stack using two queues, LRU cache <em>(stretch)</em></span></li>
+        </ul>
+        <div class="leverage"><b>Drill:</b> eQ asks you to code a queue/tree on a blank screen. Practice writing it <em>while narrating aloud</em> — they grade your explanation as much as the code.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-no"><small>DAY</small>3</div>
+      <div class="day-title"><h2>Recursion, Backtracking, Trees &amp; BST</h2><p>Tree implementation comes up live; recursion underpins everything that follows.</p></div>
+      <span class="day-tag t-dsa">DSA</span>
+    </div>
+    <div class="day-body">
+      <div class="block">
+        <div class="block-h"><h4>Recursion &amp; backtracking</h4></div>
+        <ul class="chk" data-day="3">
+          <li><span class="box"></span><span class="txt">Power, factorial, Fibonacci (memoised), recursion-tree &amp; complexity reasoning</span></li>
+          <li><span class="box"></span><span class="txt"><b>Subsets, permutations, combination sum</b>, generate parentheses</span></li>
+          <li><span class="box"></span><span class="txt">N-Queens, Rat in a Maze, Sudoku solver <em>(stretch)</em></span></li>
+        </ul>
+        <div class="probs">Subsets · Permutations · Combination Sum · Generate Parentheses · N-Queens (stretch)</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Binary trees</h4></div>
+        <ul class="chk" data-day="3">
+          <li><span class="box"></span><span class="txt"><b>Build a tree + all traversals</b> — inorder/preorder/postorder (recursive &amp; iterative), level-order BFS</span></li>
+          <li><span class="box"></span><span class="txt">Height, diameter, count nodes, mirror/invert, <b>lowest common ancestor</b>, path sum</span></li>
+          <li><span class="box"></span><span class="txt">Views: left / right / top / bottom; zig-zag traversal</span></li>
+        </ul>
+        <div class="probs">Binary Tree Level Order Traversal · Lowest Common Ancestor · Diameter of Binary Tree · Invert Binary Tree</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Binary search trees</h4></div>
+        <ul class="chk" data-day="3">
+          <li><span class="box"></span><span class="txt">Insert / search / delete, <b>validate BST</b>, kth-smallest, floor/ceil, LCA in BST</span></li>
+          <li><span class="box"></span><span class="txt">Key insight: <b>inorder of a BST is sorted</b> — exploit it</span></li>
+        </ul>
+        <div class="probs">Validate BST · Kth Smallest Element in a BST · Search in a BST · Convert Sorted Array to BST</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-no"><small>DAY</small>4</div>
+      <div class="day-title"><h2>Sorting, Searching, Heaps &amp; Graphs</h2><p>Binary-search-on-answer, heaps, and graphs — where your Dijkstra project becomes a flex.</p></div>
+      <span class="day-tag t-dsa">DSA</span>
+    </div>
+    <div class="day-body">
+      <div class="block">
+        <div class="block-h"><h4>Sorting &amp; searching</h4></div>
+        <ul class="chk" data-day="4">
+          <li><span class="box"></span><span class="txt">Implement <b>quicksort, mergesort, heapsort</b>; know complexity + stability + when to use each</span></li>
+          <li><span class="box"></span><span class="txt">Binary search: first/last occurrence, peak element, search in rotated array, sqrt</span></li>
+          <li><span class="box"></span><span class="txt"><b>Binary search on answer</b>: book allocation / painter's partition / Koko eating bananas</span></li>
+        </ul>
+        <div class="probs">Search in Rotated Sorted Array · Find Peak Element · Koko Eating Bananas · Median of Two Sorted Arrays (stretch)</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Heaps / priority queue</h4></div>
+        <ul class="chk" data-day="4">
+          <li><span class="box"></span><span class="txt">Kth largest/smallest, top-K frequent, merge K sorted lists, median of a data stream</span></li>
+        </ul>
+        <div class="probs">Kth Largest Element · Top K Frequent Elements · Merge k Sorted Lists · Find Median from Data Stream</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Graphs</h4></div>
+        <ul class="chk" data-day="4">
+          <li><span class="box"></span><span class="txt">Representations (adjacency list/matrix), <b>BFS &amp; DFS</b>, connected components</span></li>
+          <li><span class="box"></span><span class="txt">Cycle detection (directed + undirected), <b>topological sort</b></span></li>
+          <li><span class="box"></span><span class="txt"><b>Dijkstra's shortest path</b> — you've built this; rebuild from memory cleanly</span></li>
+        </ul>
+        <div class="probs">Number of Islands · Course Schedule (topo sort) · Rotten Oranges · Network Delay Time (Dijkstra)</div>
+        <div class="leverage"><b>Your edge:</b> your C++ network simulator already uses adjacency-list Dijkstra with dynamic re-routing. Walk the interviewer through it — almost no fresher can speak graphs from real, shipped code.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-no"><small>DAY</small>5</div>
+      <div class="day-title"><h2>OOP, Low-Level Design + 3-Hour Core Revision + Live SQL</h2><p>The design round, plus a tight OS/DBMS/CN sweep since you're fast there.</p></div>
+      <span class="day-tag t-mix">DESIGN + CORE</span>
+    </div>
+    <div class="day-body">
+      <div class="block">
+        <div class="block-h"><h4>OOP theory (C++)</h4></div>
+        <ul class="chk" data-day="5">
+          <li><span class="box"></span><span class="txt"><b>Four pillars with examples</b>: encapsulation, abstraction, inheritance, polymorphism</li></span>
+          <li><span class="box"></span><span class="txt">Compile-time vs runtime polymorphism, <b>virtual functions &amp; vtables</b>, abstract class vs interface</span></li>
+          <li><span class="box"></span><span class="txt">Constructors/destructors, copy vs move, <code>this</code> pointer, SOLID principles (overview)</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Low-Level Design (the "design X using OOP" round)</h4></div>
+        <ul class="chk" data-day="5">
+          <li><span class="box"></span><span class="txt">Design <b>3 systems with classes</b> — pick from: Parking Lot, Library, <b>IPL/Cricket scoreboard</b> (real eQ question), Elevator, Splitwise</span></li>
+          <li><span class="box"></span><span class="txt">For each: list classes, relationships (is-a/has-a), key methods, then sketch a class diagram</span></li>
+        </ul>
+        <div class="leverage"><b>Your edge:</b> whiteboard <b>OUTFYLD</b> as an LLD — booking, conflict-handling, role-based access, atomic payments. You've literally built this system; designing it live is trivial for you.</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Core subjects — one focused 3-hour sweep</h4></div>
+        <div class="block-note">You revise these fast, so this is deliberately compact. One hour each, hit the high-frequency hooks only.</div>
+        <ul class="chk" data-day="5">
+          <li><span class="box"></span><span class="txt"><b>OS (1 hr):</b> process vs thread, scheduling (FCFS/SJF/RR), <b>deadlock (4 conditions)</b>, mutex/semaphore, paging &amp; virtual memory, context switch</span></li>
+          <li><span class="box"></span><span class="txt"><b>DBMS (1 hr):</b> normalization (1NF→BCNF), <b>ACID</b>, indexing (clustered/non-clustered, B-tree), joins, transactions &amp; isolation</span></li>
+          <li><span class="box"></span><span class="txt"><b>CN (1 hr):</b> OSI vs TCP/IP, TCP vs UDP, 3-way handshake, DNS, HTTP/HTTPS, routing — anchor to your simulator</span></li>
+        </ul>
+        <div class="leverage"><b>Your edge:</b> tie OS threads to <code>std::thread</code>/<code>mutex</code>/<code>lock_guard</code> and your Linux File System talk; tie CN to your router/Dijkstra engine. Real examples crush textbook recall.</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Live SQL query writing (a skill, not theory)</h4></div>
+        <ul class="chk" data-day="5">
+          <li><span class="box"></span><span class="txt">Joins (inner/left/right/self), GROUP BY + HAVING, subqueries, aggregates</span></li>
+          <li><span class="box"></span><span class="txt"><b>Nth-highest salary, duplicates, top-per-group</b> — eQ gives tables and asks for queries live</span></li>
+          <li><span class="box"></span><span class="txt">Solve <b>12–15 query problems</b> (LeetCode SQL / HackerRank)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-no"><small>DAY</small>6</div>
+      <div class="day-title"><h2>Dynamic Programming, Mocks, Projects &amp; HR</h2><p>The topics you didn't list but will face — plus full dress rehearsal.</p></div>
+      <span class="day-tag t-mix">DP + MOCK</span>
+    </div>
+    <div class="day-body">
+      <div class="block">
+        <div class="block-h"><h4>Dynamic programming (don't skip this)</h4></div>
+        <ul class="chk" data-day="6">
+          <li><span class="box"></span><span class="txt">1-D: climbing stairs, house robber, <b>coin change</b>, Fibonacci variants</span></li>
+          <li><span class="box"></span><span class="txt">Knapsack family: <b>0/1 knapsack</b>, subset-sum, partition equal subset</span></li>
+          <li><span class="box"></span><span class="txt">Strings: <b>LCS</b>, longest increasing subsequence, edit distance</span></li>
+          <li><span class="box"></span><span class="txt">Grid DP: unique paths, min path sum — learn the <b>memo → tabulation</b> pattern</span></li>
+        </ul>
+        <div class="probs">Climbing Stairs · House Robber · Coin Change · Longest Common Subsequence · Longest Increasing Subsequence</div>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Quick wins: bit manipulation + puzzles</h4></div>
+        <ul class="chk" data-day="6">
+          <li><span class="box"></span><span class="txt">Bits: count set bits, single number (XOR), power of two, swap without temp</span></li>
+          <li><span class="box"></span><span class="txt"><b>Puzzles</b> — they appear in both technical rounds; do 5–6 classic GfG logic puzzles</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Full mock loop</h4></div>
+        <ul class="chk" data-day="6">
+          <li><span class="box"></span><span class="txt">1 timed 2-problem coding set → 1 mixed technical (DSA + 1 OS/DBMS + project) → 1 LLD → 1 puzzle</span></li>
+          <li><span class="box"></span><span class="txt">Re-attempt anything you got stuck on earlier in the week</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-h"><h4>Project deep-dive + HR</h4></div>
+        <ul class="chk" data-day="6">
+          <li><span class="box"></span><span class="txt">For <b>GraphMind, Network Sim, OUTFYLD, BuildZeroClub</b>: 60-sec pitch, architecture, key decisions, hardest bug, what you'd scale next</span></li>
+          <li><span class="box"></span><span class="txt">HR answers ready: why software engineering, <b>why eQ</b>, strengths/weaknesses, teamwork, handling pressure</span></li>
+          <li><span class="box"></span><span class="txt">Know the product: <b>eQube DaaS</b> — data integration, data virtualization, digital threads; Gartner-recognised; Pune centre, global clients</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="sec-title">Rules That Win Rounds</div>
+  <div class="rules">
+    <h3>Carry these into every interview</h3>
+    <ol>
+      <li><b>Think aloud.</b> eQ explicitly values clear explanation over flawless code — narrate before you type.</li>
+      <li><b>State complexity unprompted</b> — time and space, every problem, every time.</li>
+      <li><b>Clarify before coding.</b> Ask about constraints and edge cases first; it signals engineering maturity.</li>
+      <li><b>Anchor to your projects.</b> Concurrency → your simulator. Graphs/networking → your router. APIs/caching → BuildZeroClub. Real beats rote.</li>
+      <li><b>Brute-force first, then optimise.</b> Say the naive solution, give its complexity, then improve — interviewers love the progression.</li>
+      <li><b>C++ is your weapon.</b> No need for Java; show you learn languages fast.</li>
+    </ol>
+  </div>
+
+  <footer>Six Days · eQ Technologic · DSA-First Interview Plan · Your progress saves automatically in this browser.</footer>
+
+</div>
+
+<script>
+  (function(){
+    var KEY = 'eq_prep_checks_v2';
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ store = {}; }
+
+    // Assign a stable id to every checklist item based on position
+    var items = Array.prototype.slice.call(document.querySelectorAll('.chk li'));
+    items.forEach(function(li, i){
+      var id = 'c' + i;
+      li.setAttribute('data-id', id);
+      if (store[id]) li.classList.add('checked');
+      li.addEventListener('click', function(){
+        li.classList.toggle('checked');
+        store[id] = li.classList.contains('checked');
+        save();
+        updateProgress();
+      });
+    });
+
+    function save(){
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+    }
+
+    function updateProgress(){
+      var total = items.length;
+      var done = items.filter(function(li){ return li.classList.contains('checked'); }).length;
+      var pct = total ? Math.round(done/total*100) : 0;
+      document.getElementById('barFill').style.width = pct + '%';
+      document.getElementById('pctText').textContent = pct + '%';
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      if(!confirm('Reset all progress?')) return;
+      store = {};
+      save();
+      items.forEach(function(li){ li.classList.remove('checked'); });
+      updateProgress();
+    });
+
+    updateProgress();
+  })();
+</script>
+</body>
+</html>
